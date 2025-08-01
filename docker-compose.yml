@@ -1,9 +1,9 @@
 services:
   toaster:
-    image: toaster-app-imaege
+    image: toaster-app
     build:
       context: .
       dockerfile: Dockerfile
     env_file:
       - token.env
-    container_name: toaster-app-container
+    container_name: toaster-app
