@@ -1,10 +1,8 @@
 ﻿using System.Text.Json;
 using DSharpPlus;
 using DSharpPlus.SlashCommands;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Toaster.Commands;
-using Toaster.Models;
 using Toaster.Repositories;
 using Toaster.Repositories.Base;
 using Toaster.Services;
@@ -16,13 +14,7 @@ class Program
 {
     static async Task Main(string[] args)
     {
-
-        var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-            .Build();
-
-        string token = configuration["Discord:Token"] ?? throw new InvalidOperationException("Discord token is not configured.");
+        var token = Environment.GetEnvironmentVariable("DISCORD_TOKEN");
 
         var services = new ServiceCollection();
         services.AddSingleton(new JsonSerializerOptions
