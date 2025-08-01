@@ -50,7 +50,7 @@ class Program
         {
             Services = provider,
         });
-        slash.RegisterCommands<AgentCommands>(758002334180835448);
+        slash.RegisterCommands<AgentCommands>();
 
         await client.ConnectAsync();
         await Task.Delay(-1);

@@ -18,22 +18,34 @@ namespace Toaster.Repositories
 
         public Task<Agent> GetRandomControllerAsync()
         {
-            throw new NotImplementedException();
+            string agentsJson = File.ReadAllText("agents.json");
+            var agents = System.Text.Json.JsonSerializer.Deserialize<List<Agent>>(agentsJson, _jsonOptions);
+            Agent result = agents?.Where(a => a.Role == "Controller").OrderBy(a => Guid.NewGuid()).FirstOrDefault() ?? throw new InvalidOperationException("No agents found in agents.json");
+            return Task.FromResult(result);
         }
 
         public Task<Agent> GetRandomDuelistAsync()
         {
-            throw new NotImplementedException();
+            string agentsJson = File.ReadAllText("agents.json");
+            var agents = System.Text.Json.JsonSerializer.Deserialize<List<Agent>>(agentsJson, _jsonOptions);
+            Agent result = agents?.Where(a => a.Role == "Duelist").OrderBy(a => Guid.NewGuid()).FirstOrDefault() ?? throw new InvalidOperationException("No agents found in agents.json");
+            return Task.FromResult(result);
         }
 
         public Task<Agent> GetRandomInitiatorAsync()
         {
-            throw new NotImplementedException();
+            string agentsJson = File.ReadAllText("agents.json");
+            var agents = System.Text.Json.JsonSerializer.Deserialize<List<Agent>>(agentsJson, _jsonOptions);
+            Agent result = agents?.Where(a => a.Role == "Initiator").OrderBy(a => Guid.NewGuid()).FirstOrDefault() ?? throw new InvalidOperationException("No agents found in agents.json");
+            return Task.FromResult(result);
         }
 
         public Task<Agent> GetRandomSentinelAsync()
         {
-            throw new NotImplementedException();
+            string agentsJson = File.ReadAllText("agents.json");
+            var agents = System.Text.Json.JsonSerializer.Deserialize<List<Agent>>(agentsJson, _jsonOptions);
+            Agent result = agents?.Where(a => a.Role == "Sentinel").OrderBy(a => Guid.NewGuid()).FirstOrDefault() ?? throw new InvalidOperationException("No agents found in agents.json");
+            return Task.FromResult(result);
         }
     }
 }
